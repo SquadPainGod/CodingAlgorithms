@@ -5,6 +5,7 @@
 #include "huffman.h"
 
 #include <memory>
+#include <array>
 #include <bitset>
 #include <iostream>
 #include <ranges>

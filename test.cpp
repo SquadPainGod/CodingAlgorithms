@@ -151,10 +151,19 @@ int main(int argc, char const *argv[])
     {
       for(int file = 0; file < sizeof(files) / sizeof(*files); file++)
       {
-        auto file_data = load_file(file[files]);
-        size_t og_size = file_data.size();
-        compress(cmpr + 1, file_data);
-        ss << files[file] << ";" << (float)og_size / (float)file_data.size() << ";" << compressor_names[cmpr] << "\n";
+        try 
+        {
+            std::cout << "Processing: " << files[file] << " | Algo: " << compressor_names[cmpr] << "\n";
+            auto file_data = load_file(files[file]);
+            size_t og_size = file_data.size();
+            compress(cmpr + 1, file_data);
+            ss << files[file] << ";" << (float)og_size / (float)file_data.size() << ";" << compressor_names[cmpr] << "\n";
+        }
+        catch (const std::exception& e)
+        {
+            std::cout << "⚠️ Skipping " << files[file] << ": " << e.what() << "\n";
+            continue; // Пропускаем проблемный файл и идём дальше
+        }
       }
     }
     ss.seekp(0, std::ios::end);      
